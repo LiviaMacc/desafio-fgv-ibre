@@ -1,0 +1,42 @@
+Total de notícias: 63
+
+=== 1. Notícias duplicadas (com o mesmo título)
+ id titulo                                                              categoria           fonte                                  
+ 9  Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro Inflação            Jornal do Comércio Digital             
+52  Gasolina sobe 1,8% nas bombas e pesa no índice de preços de outubro Inflação            Replicado de Jornal do Comércio Digital
+32  Volume de serviços sobe 0,5% em agosto e atinge patamar recorde     Atividade Econômica Replicado de Agência Mercado & Finanças
+55  Volume de serviços sobe 0,5% em agosto e atinge patamar recorde     Atividade Econômica Agência Mercado & Finanças             
+
+=== 2. As 3 notícias mais curtas
+ id  caracteres titulo                                                               categoria          
+47   17         Nota curta                                                           (vazio)            
+63  451         Indústria fecha vagas em dois meses seguidos, mostram dados do Caged Mercado de Trabalho
+32  463         Volume de serviços sobe 0,5% em agosto e atinge patamar recorde      Atividade Econômica
+
+Mediana de todas as notícias: 668 caracteres
+
+=== 3. Frequência por tema
+categoria
+Inflação                  9
+Atividade Econômica       9
+Contas Públicas           8
+Mercado de Trabalho       8
+Política Monetária        8
+Setor Externo e Câmbio    8
+
+=== 4. Notícias sem tema
+13 notícias:
+ id titulo                                                                                fonte                     
+ 4  Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados       Jornal do Comércio Digital
+16  Juros futuros sobem após fala de dirigente do Banco Central                           Agência Mercado & Finanças
+22  Dólar fecha acima de R$ 5,50 com aversão a risco no exterior                          Agência Mercado & Finanças
+27  Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas          Portal Economia Hoje      
+29  Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE               Agência Mercado & Finanças
+31  Confiança do comércio cai pelo segundo mês seguido, aponta sondagem                   FGV IBRE                  
+33  Taxa de desocupação cai para 6,6% no trimestre encerrado em abril                     Agência Mercado & Finanças
+37  Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira Portal Economia Hoje      
+41  INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra               FGV IBRE                  
+42  IPA agropecuário recua e reduz pressão sobre os preços ao consumidor                  Portal Economia Hoje      
+47  Nota curta                                                                            Desconhecida              
+60  Dívida bruta do governo geral sobe para 78,1% do PIB                                  Portal Economia Hoje      
+61  Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio Agência Mercado & Finanças
