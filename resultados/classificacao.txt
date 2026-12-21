@@ -1,0 +1,69 @@
+Notícias com tema: 48 | sem tema (a prever): 13
+
+=== 1. Comparação de modelos (validação cruzada estratificada, 4 partes x 10 repetições)
+modelo                                  F1 macro      acurácia
+Chute (sempre o mesmo tema)             0.048 ± 0.000 0.167   
+TF-IDF + Naive Bayes (escolhido)        0.790 ± 0.118 0.802   
+TF-IDF + Regressão Logística            0.785 ± 0.117 0.800   
+TF-IDF + SVM linear                     0.774 ± 0.119 0.792   
+Bônus: embeddings + Regressão Logística 0.814 ± 0.091 0.835   
+Bônus: embeddings + SVM linear          0.851 ± 0.088 0.860   
+
+=== 2. Desempenho por tema do modelo escolhido (validação cruzada, 4 partes)
+                        precision    recall  f1-score   support
+
+   Atividade Econômica       0.50      0.38      0.43         8
+       Contas Públicas       0.88      0.88      0.88         8
+              Inflação       0.73      1.00      0.84         8
+   Mercado de Trabalho       0.86      0.75      0.80         8
+    Política Monetária       0.80      1.00      0.89         8
+Setor Externo e Câmbio       1.00      0.75      0.86         8
+
+              accuracy                           0.79        48
+             macro avg       0.79      0.79      0.78        48
+          weighted avg       0.79      0.79      0.78        48
+
+Matriz de confusão salva em resultados\matriz_confusao.png
+
+Notícias erradas (10 de 48):
+ id categoria              previsto             confianca titulo                                                                                 
+ 6  Setor Externo e Câmbio Política Monetária  0.19       Real tem a maior desvalorização entre moedas emergentes em 2024                        
+19  Atividade Econômica    Inflação            0.19       Confiança da indústria sobe 1,6 ponto em outubro, aponta FGV IBRE                      
+23  Mercado de Trabalho    Inflação            0.20       Reajustes salariais em negociações coletivas superam a inflação pelo décimo mês seguido
+35  Contas Públicas        Atividade Econômica 0.18       Câmara aprova regulamentação da reforma tributária e define alíquota de referência     
+38  Setor Externo e Câmbio Atividade Econômica 0.21       Importações de bens de capital caem 5% e refletem juros elevados                       
+43  Atividade Econômica    Política Monetária  0.18       IBC-Br indica expansão de 0,3% da atividade econômica em setembro                      
+44  Atividade Econômica    Mercado de Trabalho 0.20       Taxa de investimento atinge 17,8% do PIB e acende otimismo sobre a oferta              
+48  Atividade Econômica    Inflação            0.18       Produção industrial recua 0,9% em abril e interrompe sequência de altas                
+49  Mercado de Trabalho    Atividade Econômica 0.20       Rendimento médio real dos trabalhadores atinge o maior valor da série                  
+59  Atividade Econômica    Contas Públicas     0.18       Uso da capacidade instalada da indústria sobe para 81,6% em junho                      
+
+Confiança média quando acerta: 0.23 | quando erra: 0.19 | um chute entre 6 temas daria 0.17
+
+=== 3. Palavras que mais diferenciam cada tema
+tema                   palavras                                                  
+Atividade Econômica    capacidade, indústria, pib, nível, trimestre, produção    
+Contas Públicas        primário, governo, déficit, despesas, bilhões, arrecadação
+Inflação               preços, ipca, índice, consumidor, inflação, alimentos     
+Mercado de Trabalho    vagas, trabalho, formais, caged, trabalhadores, mil       
+Política Monetária     selic, copom, expectativas, 10, 50, monetária             
+Setor Externo e Câmbio us, bilhões, país, exportações, importações, principais   
+
+=== 4. Previsões para as notícias sem tema
+confianca: probabilidade do tema previsto pelo Naive Bayes | embeddings_svm: tema previsto pelo melhor modelo do bônus | concordam: se os dois previram o mesmo tema
+ id categoria_prevista      confianca embeddings_svm         concordam titulo                                                                               
+ 4  Atividade Econômica    0.20       Inflação               não       Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados      
+16  Política Monetária     0.32       Política Monetária     sim       Juros futuros sobem após fala de dirigente do Banco Central                          
+22  Setor Externo e Câmbio 0.24       Setor Externo e Câmbio sim       Dólar fecha acima de R$ 5,50 com aversão a risco no exterior                         
+27  Contas Públicas        0.25       Contas Públicas        sim       Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas         
+29  Mercado de Trabalho    0.25       Mercado de Trabalho    sim       Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE              
+31  Atividade Econômica    0.21       Inflação               não       Confiança do comércio cai pelo segundo mês seguido, aponta sondagem                  
+33  Mercado de Trabalho    0.27       Mercado de Trabalho    sim       Taxa de desocupação cai para 6,6% no trimestre encerrado em abril                    
+37  Política Monetária     0.32       Política Monetária     sim       Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira
+41  Inflação               0.26       Mercado de Trabalho    não       INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra              
+42  Inflação               0.25       Inflação               sim       IPA agropecuário recua e reduz pressão sobre os preços ao consumidor                 
+47  Setor Externo e Câmbio 0.19       Setor Externo e Câmbio sim       Nota curta                                                                           
+60  Contas Públicas        0.24       Contas Públicas        sim       Dívida bruta do governo geral sobe para 78,1% do PIB                                 
+61  Setor Externo e Câmbio 0.23       Setor Externo e Câmbio sim       Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio
+
+Previsões salvas em previsoes.csv
